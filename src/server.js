@@ -11,6 +11,7 @@ import reportRoutes from "./routes/report.routes.js";
 import deliveryRoutes from "./routes/delivery.routes.js";
 import paymentsRoutes from "./routes/payments.routes.js";
 import mpesaRoutes from "./routes/mpesa.routes.js";
+import messagesRoutes from "./routes/messages.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
@@ -58,6 +59,7 @@ app.use("/api/reports", reportRoutes);
 app.use("/api/deliveries", deliveryRoutes);
 app.use("/api/payments", paymentsRoutes); // managers / admins only (auth is inside the router)
 app.use("/api/mpesa", mpesaRoutes); // public: called by Safaricom, protected by the URL secret
+app.use("/api/messages", messagesRoutes); // managers / admins: emails to suppliers
 app.use(errorHandler);
 
 const port = Number(process.env.PORT || 4000);
